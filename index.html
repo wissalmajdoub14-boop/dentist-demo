@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BrightSmile Dental | Advanced & Gentle Dentistry</title>
+  <!-- Google Fonts + Font Awesome 6 (free icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf5;
+      color: #1e2a2e;
+      scroll-behavior: smooth;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e6e2d8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c7a6e;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background-color: #2c7a6e;
+      color: white;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: -0.2px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #2c7a6e;
+      border: 1.5px solid #2c7a6e;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #2c7a6e;
+      color: white;
+      transform: translateY(-3px);
+    }
+    .btn:hover {
+      background-color: #1e5f54;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px rgba(44,122,110,0.25);
+    }
+
+    /* header */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: all 0.3s;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #1f6e62, #389e8d);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo i {
+      background: none;
+      color: #e0b354;
+      margin-right: 6px;
+      background-clip: unset;
+      -webkit-background-clip: unset;
+      font-size: 1.8rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e42;
+      transition: color 0.2s, transform 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #2c7a6e;
+      transform: translateY(-2px);
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #2c7a6e;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(115deg, #ffffff 0%, #f7f3e8 100%);
+      padding: 80px 0 80px;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.7s ease;
+    }
+    .hero-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-badge {
+      background: #e9f4f1;
+      color: #2c7a6e;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      color: #1e3a3a;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4a5b5f;
+      max-width: 500px;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+    .hero-image {
+      flex: 1;
+      background: #d9e1dc;
+      border-radius: 48px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 30px 35px -25px rgba(0,0,0,0.1);
+      transition: transform 0.4s;
+    }
+    .hero-image:hover {
+      transform: scale(1.01);
+    }
+    /* services */
+    .services {
+      padding: 100px 0;
+      background: white;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+      color: #173e3a;
+    }
+    .section-sub {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 60px;
+      color: #5f6f74;
+      font-size: 1.1rem;
+    }
+    .service-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 30px 28px;
+      width: 280px;
+      box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.07);
+      transition: all 0.35s ease;
+      border: 1px solid #f0ede5;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.5s ease, box-shadow 0.3s;
+    }
+    .card.visible-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 28px 38px -18px rgba(44,122,110,0.25);
+      border-color: #cde3dd;
+    }
+    .card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      color: #2c7a6e;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: #5a6e74;
+      line-height: 1.5;
+    }
+    /* about */
+    .about {
+      background: #f9f7f0;
+      padding: 100px 0;
+    }
+    .about-grid {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1.2;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.7s ease, transform 0.6s ease;
+    }
+    .about-text.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .about-img {
+      flex: 1;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.7s ease, transform 0.6s ease;
+    }
+    .about-img.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .feature-list {
+      list-style: none;
+      margin: 28px 0;
+    }
+    .feature-list li {
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .feature-list li i {
+      color: #2c7a6e;
+      font-size: 1.2rem;
+      width: 24px;
+    }
+    .appointment {
+      padding: 90px 0;
+      background: linear-gradient(120deg, #eef3f0, #ffffff);
+    }
+    .appt-card {
+      background: white;
+      border-radius: 48px;
+      padding: 48px 40px;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.05);
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      transition: all 0.3s;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.7s ease, transform 0.5s ease;
+    }
+    .appt-card.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .form-group input, .form-group select {
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid #ddd8cd;
+      font-family: inherit;
+      font-size: 1rem;
+      flex: 1 1 200px;
+      background: #fefcf9;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #2c7a6e;
+      box-shadow: 0 0 0 3px rgba(44,122,110,0.2);
+    }
+    footer {
+      background: #1a2f2c;
+      color: #dfe9e5;
+      padding: 56px 0 30px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 i {
+      margin-right: 10px;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #2f4b46;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 20px;
+        padding-bottom: 12px;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+    .submit-info {
+      margin-top: 18px;
+      font-weight: 500;
+    }
+    #formFeedback {
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+    i, .fas, .far {
+      pointer-events: none;
+    }
+    .btn i {
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="navbar">
+        <div class="logo"><i class="fas fa-tooth"></i>Bright<span>Smile</span> Dental</div>
+        <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <div class="nav-links" id="navLinks">
+          <a href="#home"><i class="fas fa-home"></i> Home</a>
+          <a href="#services"><i class="fas fa-list"></i> Services</a>
+          <a href="#about"><i class="fas fa-clinic-medical"></i> About</a>
+          <a href="#appointment"><i class="fas fa-calendar-check"></i> Appointment</a>
+          <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content" id="heroContent">
+          <div class="hero-badge"><i class="fas fa-star-of-life"></i> Advanced & gentle care</div>
+          <h1>Your smile, <br>our passion.</h1>
+          <p>Experience modern dentistry with a personal touch. From routine checkups to complete smile makeovers.</p>
+          <div class="hero-buttons">
+            <a href="#appointment" class="btn"><i class="fas fa-calendar-plus"></i> Book your visit</a>
+            <a href="#services" class="btn btn-outline"><i class="fas fa-microscope"></i> Explore services</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div style="background:#e1f0ea; border-radius:28px; padding: 10px;">
+            <i class="fas fa-smile-wink" style="font-size: 120px; color:#2c7a6e; display:block; margin:30px auto;"></i>
+            <p style="font-weight:600; color:#1e5f54;"><i class="fas fa-certificate"></i> 25+ years of excellence</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title">Comprehensive dental care</h2>
+        <div class="section-sub">Modern technology, gentle approach, and treatments tailored to you.</div>
+        <div class="service-cards" id="cardsContainer">
+          <div class="card"><div class="card-icon"><i class="fas fa-tooth"></i></div><h3>General Dentistry</h3><p>Checkups, cleanings, fillings & preventive care for lifelong oral health.</p></div>
+          <div class="card"><div class="card-icon"><i class="fas fa-sparkles"></i></div><h3>Cosmetic</h3><p>Teeth whitening, veneers & bonding — get the smile you've always wanted.</p></div>
+          <div class="card"><div class="card-icon"><i class="fas fa-crown"></i></div><h3>Restorative</h3><p>Crowns, bridges, implants & dentures. Rebuild function and confidence.</p></div>
+          <div class="card"><div class="card-icon"><i class="fas fa-align-center"></i></div><h3>Orthodontics</h3><p>Clear aligners & braces for straight, healthy teeth at any age.</p></div>
+          <div class="card"><div class="card-icon"><i class="fas fa-ambulance"></i></div><h3>Emergency Care</h3><p>Same-day appointments for toothaches, fractures, and urgent needs.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-grid">
+        <div class="about-text" id="aboutText">
+          <h2>Dentistry with <br>heart & science</h2>
+          <p>At BrightSmile Dental, we combine advanced technology, continuing education, and genuine empathy. Our team is dedicated to making every visit comfortable and stress-free.</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-x-ray"></i> Laser dentistry & digital X‑rays (low radiation)</li>
+            <li><i class="fas fa-bed"></i> Sedation options for anxious patients</li>
+            <li><i class="fas fa-credit-card"></i> Flexible payment plans & insurance support</li>
+            <li><i class="fas fa-clock"></i> Open Saturdays & late evenings available</li>
+          </ul>
+          <a href="#appointment" class="btn"><i class="fas fa-user-md"></i> Meet our doctors →</a>
+        </div>
+        <div class="about-img" id="aboutImg">
+          <div style="padding: 40px; text-align: center; background:#dae8e2; width:100%; border-radius: 40px;">
+            <i class="fas fa-user-nurse" style="font-size: 80px; color:#2c7a6e;"></i>
+            <i class="fas fa-teeth-open" style="font-size: 70px; margin-left: 20px; color:#e0b354;"></i>
+            <p style="margin-top: 20px; font-weight:600;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 5 star rated care</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="appointment" class="appointment">
+      <div class="container">
+        <div class="appt-card" id="apptCard">
+          <h2><i class="fas fa-calendar-alt"></i> Schedule your visit</h2>
+          <p>Fill the form and our team will confirm within 2 hours. Free consultation for new patients.</p>
+          <form id="bookingForm">
+            <div class="form-group">
+              <input type="text" id="fullName" placeholder="Full name" required>
+              <input type="email" id="email" placeholder="Email address" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="phone" placeholder="Phone number" required>
+              <select id="serviceType" required>
+                <option value="" disabled selected>Select service</option>
+                <option>General Checkup & Cleaning</option>
+                <option>Cosmetic Whitening</option>
+                <option>Restorative (Crown/Filling)</option>
+                <option>Orthodontics consultation</option>
+                <option>Emergency visit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="date" id="prefDate" required>
+              <select id="prefTime">
+                <option>Morning (9am-12pm)</option>
+                <option>Afternoon (1pm-4pm)</option>
+                <option>Evening (4pm-7pm)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn" style="width:100%; margin-top: 12px;"><i class="fas fa-paper-plane"></i> Request Appointment</button>
+            <div id="formFeedback" class="submit-info"></div>
+            <div class="submit-info"><i class="fas fa-phone-alt"></i> Or call us directly: (555) 723-4567</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col"><h4><i class="fas fa-tooth"></i> BrightSmile Dental</h4><p><i class="fas fa-map-marker-alt"></i> 421 Wellness Avenue, Suite 200<br>Springfield, IL 62704</p><p><i class="fas fa-phone"></i> (555) 723-4567<br><i class="fas fa-envelope"></i> hello@brightsmile.com</p></div>
+          <div class="footer-col"><h4><i class="far fa-clock"></i> Opening Hours</h4><p>Mon - Fri: 8:30am - 7pm<br>Saturday: 9am - 3pm<br>Sunday: Closed (Emergencies only)</p></div>
+          <div class="footer-col"><h4><i class="fas fa-share-alt"></i> Follow us</h4><p><i class="fab fa-instagram"></i> Instagram • <i class="fab fa-facebook"></i> Facebook • <i class="fab fa-twitter"></i> Twitter<br>🌟 1000+ 5-star smiles</p></div>
+        </div>
+        <div class="copyright">© 2025 BrightSmile Dental — Compassionate dentistry for every generation.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navLinks');
+    if (menuToggleBtn) {
+      menuToggleBtn.addEventListener('click', () => navMenu.classList.toggle('show'));
+      document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('show')));
+    }
+
+    // Intersection Observer for animations (scroll reveal with professional feel)
+    const animatedElements = [
+      { element: document.getElementById('heroContent'), className: 'visible' },
+      { element: document.getElementById('aboutText'), className: 'visible' },
+      { element: document.getElementById('aboutImg'), className: 'visible' },
+      { element: document.getElementById('apptCard'), className: 'visible' }
+    ];
+    const cards = document.querySelectorAll('.card');
+    const observerOptions = { threshold: 0.2, rootMargin: "0px 0px -20px 0px" };
+    
+    const appearObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.classList && entry.target.classList.contains('card')) {
+            entry.target.classList.add('visible-card');
+          } else {
+            const entryId = entry.target.id;
+            const found = animatedElements.find(item => item.element === entry.target);
+            if (found) found.element.classList.add(found.className);
+            else entry.target.classList.add('visible');
+          }
+          appearObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    // Observe hero content
+    if (document.getElementById('heroContent')) appearObserver.observe(document.getElementById('heroContent'));
+    if (document.getElementById('aboutText')) appearObserver.observe(document.getElementById('aboutText'));
+    if (document.getElementById('aboutImg')) appearObserver.observe(document.getElementById('aboutImg'));
+    if (document.getElementById('apptCard')) appearObserver.observe(document.getElementById('apptCard'));
+    
+    cards.forEach(card => { appearObserver.observe(card); });
+    
+    // Additional animation on scroll for already visible (just in case)
+    window.addEventListener('load', () => {
+      if (document.getElementById('heroContent').getBoundingClientRect().top < window.innerHeight) {
+        document.getElementById('heroContent').classList.add('visible');
+      }
+      cards.forEach(card => {
+        if (card.getBoundingClientRect().top < window.innerHeight - 100) card.classList.add('visible-card');
+      });
+    });
+
+    // Smooth anchor links (already covered by css scroll-behavior but ensure for dynamic)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if (hash === "#" || hash === "") return;
+        const target = document.querySelector(hash);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Professional form handling with simulation + nice feedback
+    const bookingForm = document.getElementById('bookingForm');
+    const feedbackSpan = document.getElementById('formFeedback');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const date = document.getElementById('prefDate').value;
+      const timeSlot = document.getElementById('prefTime').value;
+
+      if (!name || !email || !phone || !service || !date) {
+        feedbackSpan.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Please fill all required fields.';
+        feedbackSpan.style.color = "#c9452c";
+        setTimeout(() => { if(feedbackSpan) feedbackSpan.style.color = "#2c7a6e"; }, 2200);
+        return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        feedbackSpan.innerHTML = '<i class="fas fa-envelope"></i> Enter a valid email address.';
+        feedbackSpan.style.color = "#c9452c";
+        return;
+      }
+      // success simulation with professional fade
+      feedbackSpan.innerHTML = `<i class="fas fa-check-circle"></i> Thank you ${name}! We'll confirm your ${service} on ${date} (${timeSlot}) via ${phone} or ${email}. A confirmation SMS will be sent.`;
+      feedbackSpan.style.color = "#1e6b5e";
+      bookingForm.reset();
+      setTimeout(() => {
+        if (feedbackSpan.innerHTML.includes("Thank you")) {
+          feedbackSpan.innerHTML = '<i class="fas fa-calendar-week"></i> Ready to book again? Call or fill the form!';
+          setTimeout(() => {
+            if (feedbackSpan.innerHTML.includes("Ready to book")) feedbackSpan.innerHTML = '';
+          }, 4000);
+        }
+      }, 6000);
+    });
+  </script>
+</body>
+</html>
